@@ -1,8 +1,9 @@
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import reactHooks from 'eslint-plugin-react-hooks';
+import noConsole from './eslint-rules/no-console.js';
 import noTimers from './eslint-rules/no-timers.js';
 
-const localPlugin = { rules: { 'no-timers': noTimers } };
+const localPlugin = { rules: { 'no-console': noConsole, 'no-timers': noTimers } };
 
 export default [
   { ignores: ['dist', 'node_modules', '.netlify', 'public'] },
@@ -13,7 +14,7 @@ export default [
     plugins: { local: localPlugin },
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
-      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'local/no-console': ['error', { allow: ['warn', 'error'] }],
       'local/no-timers': ['error', { names: ['setTimeout'] }],
     },
   },
