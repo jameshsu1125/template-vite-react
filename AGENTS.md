@@ -110,6 +110,8 @@ Vite + React 19 + TypeScript 的前端專案模板（template-vite-react），�
 
 專案沒有測試框架。驗證靠 `npm run build` + `npm run lint` + 手動在瀏覽器確認。
 
+CI：`.github/workflows/ci.yml` 在 PR 與 push 到 `main` 時分別跑 `lint`、`build` 兩個 job（`package-lock.json` 不提交，所以用 `npm install`）。要擋住未通過的 Merge，需到 GitHub Settings → Branches 替 `main` 設定 branch protection，把這兩個 check 設為必須通過。
+
 ## 4. 目錄結構
 
 ```text
@@ -151,6 +153,7 @@ Vite + React 19 + TypeScript 的前端專案模板（template-vite-react），�
 │   │   ├── config.less           # 斷點變數 @XS/@SM/@MD/@LG
 │   │   └── global.css            # 引入 tailwind、body、.App 樣式
 │   └── vite-env.d.ts             # ImportMetaEnv 型別
+├── .github/workflows/ci.yml      # CI：lint、build
 ├── eslint-rules/                 # 自訂 ESLint 規則（local plugin：no-console.js、no-timers.js）
 ├── eslint.config.js              # ESLint flat config
 ├── tailwind.config.css           # Tailwind v4 @theme 色票
