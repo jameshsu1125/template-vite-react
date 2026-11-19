@@ -69,6 +69,8 @@ Vite + React 19 + TypeScript 的前端專案模板（template-vite-react），�
 - 元件 props 型別沿用 `IReactProps`（`{ readonly children?: ReactNode }`），擴充用 intersection：`type TProps = IReactProps & { ... }`。
 - 新增 enum / type / interface 依 2.1 命名；共用型別放 `src/settings/type.ts`，只屬於單一頁面的放該頁的 `config.ts`。
 - `any` 在 ESLint 為 `off`，但新程式碼優先寫明確型別。
+- `no-console` 為 `error`（僅 `ts`/`tsx`），禁用 `console.log`、`console.info`、`console.debug`；`console.warn`、`console.error` 允許。除錯用的 `console.log` 提交前要刪掉。
+- `setTimeout`（含 `window.`、`globalThis.`、`self.` 寫法）由自訂規則 `local/no-timers`（`eslint-rules/no-timers.js`）擋下，為 `error`（僅 `ts`/`tsx`），禁止使用。要增減禁用的函式，改 `eslint.config.js` 內 `names` 選項。確定要例外時用 `// eslint-disable-next-line local/no-timers`。
 - 提交前 `npm run build`（先跑 `tsc`）必須零錯誤；未使用的 import、變數、參數會直接報錯，要刪掉。
 
 ### 2.3 格式（Prettier）
@@ -149,6 +151,7 @@ Vite + React 19 + TypeScript 的前端專案模板（template-vite-react），�
 │   │   ├── config.less           # 斷點變數 @XS/@SM/@MD/@LG
 │   │   └── global.css            # 引入 tailwind、body、.App 樣式
 │   └── vite-env.d.ts             # ImportMetaEnv 型別
+├── eslint-rules/                 # 自訂 ESLint 規則（local plugin，如 no-timers.js）
 ├── eslint.config.js              # ESLint flat config
 ├── tailwind.config.css           # Tailwind v4 @theme 色票
 ├── tsconfig.json                 # alias @/* → src/*

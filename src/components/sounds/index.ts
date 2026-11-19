@@ -405,6 +405,7 @@ export default class Sounds {
     );
 
     // iOS 上 resume() 有時既不 resolve 也不 reject，補一道保險
+    // eslint-disable-next-line local/no-timers
     window.setTimeout(() => {
       if (this.pendingRebuild || this.isGestureArmed) return;
 
